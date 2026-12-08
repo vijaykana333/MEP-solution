@@ -81,6 +81,7 @@
 
         /* ----------------------------------------------------
            1. CINEMATIC TRACK-IN 'C' PORTAL ENGINE
+              Full logo visible clearly; zoom opens right inside 'C'
         ---------------------------------------------------- */
         #portalViewport {
             position: fixed;
@@ -98,11 +99,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #F7F4EE;
+            background: #ffffff;
             z-index: 2;
-            mask-image: radial-gradient(circle 28px at 60.8% 47.3%, transparent 95%, black 100%);
-            -webkit-mask-image: radial-gradient(circle 28px at 60.8% 47.3%, transparent 95%, black 100%);
-            transform-origin: 60.8% 47.3%;
+            /* Pivot zoom directly on the 'C' letter of BEC */
+            transform-origin: 62.5% 44.5%;
             transition: transform 1.35s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.45s ease-in;
             will-change: transform, opacity;
         }
@@ -110,7 +110,7 @@
         #logoVideoRig {
             position: relative;
             z-index: 3;
-            width: clamp(280px, 46vw, 620px);
+            width: clamp(300px, 50vw, 660px);
         }
 
         #logoVideoRig video {
@@ -118,23 +118,44 @@
             height: auto;
             object-fit: contain;
             display: block;
-            mix-blend-mode: multiply;
-            filter: contrast(1.25) brightness(1.02);
-            mask-image: radial-gradient(circle 28px at 73.5% 44%, transparent 95%, black 100%);
-            -webkit-mask-image: radial-gradient(circle 28px at 73.5% 44%, transparent 95%, black 100%);
+            filter: contrast(1.15) brightness(1.02);
         }
 
-        .zoom-logo-out {
-            transform: scale(45);
+        /* Zooming aperture centered specifically on the 'C' letter */
+        #cPortalHole {
+            position: absolute;
+            left: 62.5%;
+            top: 44.5%;
+            width: 18px;
+            height: 18px;
+            margin-left: -9px;
+            margin-top: -9px;
+            border-radius: 9999px;
+            background: #F7F4EE;
+            box-shadow: 0 0 0 2px rgba(166, 124, 46, 0.85);
+            z-index: 5;
+            transform: scale(0.2);
             opacity: 0;
+            transition: transform 1.35s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.25s ease-out;
+            will-change: transform, opacity;
+        }
+
+        #logoFrontStage.zoom-logo-out {
+            transform: scale(42);
+            opacity: 0;
+        }
+
+        #logoFrontStage.zoom-logo-out #cPortalHole {
+            opacity: 1;
+            transform: scale(1);
         }
 
         #mainWebsiteContainer {
             position: relative;
             width: 100%;
             min-height: 100dvh;
-            transform-origin: 60.8% 47.3%;
-            transform: scale(0.22);
+            transform-origin: 62.5% 44.5%;
+            transform: scale(0.18);
             transition: transform 1.35s cubic-bezier(0.7, 0, 0.2, 1);
             will-change: transform;
             z-index: 10;
@@ -298,6 +319,7 @@
                     <source src="bg-video.mp4" type="video/mp4" />
                     <source src="video-output-4163FA1F-83ED-477A-8C53-41047ED2EE75-1.mp4" type="video/mp4" />
                 </video>
+                <div id="cPortalHole" aria-hidden="true"></div>
             </div>
         </div>
     </div>
@@ -390,12 +412,12 @@
             </div>
         </header>
 
-        <!-- 3. HERO SECTION (Editorial Split Layout matching PDF Page 1 & 2) -->
+        <!-- 3. HERO SECTION -->
         <section id="home" class="py-12 sm:py-20 border-b border-cream-300">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
-                    <!-- LEFT COLUMN: Clean Editorial Typography -->
+                    <!-- LEFT COLUMN -->
                     <div class="lg:col-span-6 space-y-6">
                         <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-copper-light border border-copper-500/30">
                             <span class="w-2 h-2 rounded-full bg-copper-500"></span>
@@ -432,14 +454,13 @@
                             </a>
                         </div>
 
-                        <!-- Bottom Mini Reference Strip like PDF Footer -->
                         <div class="pt-4 border-t border-cream-300 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-charcoal-800">
                             <span>BEC MEP ENGINEERS</span>
                             <span class="text-copper-500 font-semibold">GOVT 'C' LICENSED CONTRACTOR</span>
                         </div>
                     </div>
 
-                    <!-- RIGHT COLUMN: Framed Showcase Video (Clean Rounded Frame like PDF Photos) -->
+                    <!-- RIGHT COLUMN -->
                     <div class="lg:col-span-6">
                         <div class="hero-frame aspect-[4/3] sm:aspect-[16/11] border border-cream-300">
                             <video class="hero-bg-video" autoplay loop muted playsinline preload="auto">
@@ -462,7 +483,7 @@
             </div>
         </section>
 
-        <!-- 4. CORE PILLARS (Editorial Numbered 01–04 Grid matching PDF Page 6, 7, 9) -->
+        <!-- 4. CORE PILLARS -->
         <section id="pillars" class="py-16 sm:py-24 border-b border-cream-300">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
@@ -527,12 +548,11 @@
             </div>
         </section>
 
-        <!-- 5. ABOUT US & CAPABILITIES TABLE (Matching PDF Page 3 & Page 11) -->
+        <!-- 5. ABOUT US & CAPABILITIES TABLE -->
         <section id="about" class="py-16 sm:py-24 bg-cream-50 border-b border-cream-300">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-                    <!-- LEFT: Video Frame -->
                     <div class="lg:col-span-5">
                         <div class="about-video-box aspect-[4/4] border border-cream-300 shadow-lg">
                             <video autoplay loop muted playsinline preload="auto">
@@ -542,7 +562,6 @@
                         </div>
                     </div>
 
-                    <!-- RIGHT: Editorial Overview + Clean Spec Table -->
                     <div class="lg:col-span-7 space-y-6">
                         <span class="eyebrow-tag">ABOUT US • COMPANY PROFILE</span>
                         <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal-900">
@@ -558,7 +577,6 @@
                             We undertake turnkey projects across residential, commercial, industrial, and factory sectors. From initial schematic designs and authority approvals to physical execution, testing, and maintenance—our integrated management guarantees reliability.
                         </p>
 
-                        <!-- Clean Capability Table inspired by PDF Page 11 -->
                         <div class="bg-white rounded-xl border border-cream-300 overflow-hidden mt-4">
                             <table class="w-full text-left border-collapse text-sm">
                                 <thead>
@@ -593,13 +611,12 @@
             </div>
         </section>
 
-        <!-- 6. EXECUTIVE LEADERSHIP SPOTLIGHT (Matching PDF Page 4 Founder Spotlight) -->
+        <!-- 6. EXECUTIVE LEADERSHIP SPOTLIGHT -->
         <section id="leadership" class="py-16 sm:py-24 border-b border-cream-300">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="bg-white rounded-2xl border border-cream-300 overflow-hidden shadow-sm">
                     <div class="grid grid-cols-1 lg:grid-cols-12">
 
-                        <!-- Left Accent Panel -->
                         <div class="lg:col-span-4 bg-charcoal-900 text-white p-8 sm:p-12 flex flex-col justify-between">
                             <div>
                                 <span class="eyebrow-tag text-copper-400">LEADERSHIP & LICENSING</span>
@@ -617,7 +634,6 @@
                             </div>
                         </div>
 
-                        <!-- Right Details Panel -->
                         <div class="lg:col-span-8 p-8 sm:p-12 flex flex-col justify-center">
                             <span class="eyebrow-tag">EXECUTIVE COMPETENCY</span>
                             <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-charcoal-900 mt-1 mb-4">
@@ -703,7 +719,7 @@
                         <div class="lg:col-span-5 p-7 sm:p-12 flex flex-col justify-between">
                             <div>
                                 <div class="flex items-center justify-between mb-4">
-                                    <span id="spotlightBadge" class="eyebrow-tag bg-copper-light px-3 py-1 rounded">Mechanical Engineering</span>
+                                    <span id="spotlightBadge" class="eyebrow-tag bg-copper-light px-3 py-1 rounded">01 • Mechanical Engineering</span>
                                     <span id="spotlightCounter" class="text-xs font-bold text-charcoal-800 font-mono">01 / 11</span>
                                 </div>
                                 <h3 id="spotlightTitle" class="font-display font-extrabold text-2xl sm:text-3xl text-charcoal-900 mb-3">Mechanical Systems</h3>
@@ -728,7 +744,7 @@
             </div>
         </section>
 
-        <!-- 8. PROJECTS UNDERTAKEN (Matching PDF Page 8 Sectors Showcase) -->
+        <!-- 8. PROJECTS UNDERTAKEN -->
         <section id="projects" class="py-16 sm:py-24 overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -822,7 +838,7 @@
             </div>
         </section>
 
-        <!-- 9. CONTACT & GOOGLE SHEET BACKEND INTEGRATION FORM (Matching PDF Page 15 Closing Card) -->
+        <!-- 9. CONTACT & GOOGLE SHEET BACKEND INTEGRATION FORM -->
         <section id="contact" class="py-20 bg-charcoal-900 text-white relative">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
